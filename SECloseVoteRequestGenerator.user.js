@@ -1468,8 +1468,16 @@
     /* eslint-disable brace-style */
     /* beautify preserve:start */
     var urlBase = 'https://' + window.location.hostname;
-    function getCurrentRoom() { return getStorage(urlBase + 'room'); }
-    function setCurrentRoom(url) { return setStorage(urlBase + 'room', url); }
+    let temp_room = null;
+    function getCurrentRoom() { return temp_room ?? getStorage(urlBase + 'room'); }
+    function setCurrentRoom(url) {
+        if (url == "https://chat.stackoverflow.com/rooms/253110/") {
+            temp_room = url;
+            return;
+        }
+        temp_room = null;
+        return setStorage(urlBase + 'room', url);
+    }
     function markCurrentRoomTransitionedA() { return markStorageTransitionedA(urlBase + 'room'); }
     //function unmarkCurrentRoomTransitionedA(){return unmarkStorageTransitionedA(urlBase + 'room');} //Not currently used
     function isCurrentRoomTransitionedA() { return isStorageTransitionedA(urlBase + 'room'); }
