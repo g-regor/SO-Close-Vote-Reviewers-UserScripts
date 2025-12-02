@@ -213,6 +213,8 @@
         'p': 'Primarily Opinion Based',
         'o': 'Opinion Based',
         'd': 'Duplicate',
+        'ndd': 'Need debugging details',
+        'BB': '(Bot bump)',
     };
     const defaultOffTopicCloseReasons = {
         1: 'Blatantly off-topic', //In close-flag dialog, but not the close-vote dialog on most sites, but is in the CV dialog on some sites.
