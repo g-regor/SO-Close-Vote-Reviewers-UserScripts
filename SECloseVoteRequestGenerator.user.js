@@ -1265,7 +1265,7 @@
             RoomList.addRoomsObject(JSON.parse(getStorage('rooms')));
             markStorageTransitionedA('rooms');
         }
-        RoomList.addKnownRoomsToRoomsList();
+        //RoomList.addKnownRoomsToRoomsList();
     };
     RoomList.addKnownRoomsToRoomsList = function() {
         const missingRooms = Object.keys(knownRooms).filter((key) => !RoomList.url(knownRooms[key].room.url));
